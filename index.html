@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="title">Pomodoro Pro</h1>
+
+    <!-- Modes -->
+    <div class="modes">
+      <button class="mode-btn active" data-mode="focus">Focus</button>
+      <button class="mode-btn" data-mode="break">Break</button>
+      <button class="mode-btn" data-mode="long">Long Break</button>
+    </div>
+
+    <!-- Timer Circle -->
+    <div class="timer-circle">
+      <svg class="progress-ring" width="250" height="250">
+        <circle class="bg" cx="125" cy="125" r="110"></circle>
+        <circle class="progress" cx="125" cy="125" r="110"></circle>
+      </svg>
+
+      <div class="time-box">
+        <div class="time" id="time">25:00</div>
+        <p class="mini" id="sessionText">Pomodoro 1 / 4</p>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <!-- Toggles -->
+    <div class="toggles">
+      <label class="toggle">
+        <input type="checkbox" id="autoNext" />
+        <span class="slider"></span>
+        <span class="toggle-text">Auto Next</span>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="soundToggle" checked />
+        <span class="slider"></span>
+        <span class="toggle-text">Sound</span>
+      </label>
+
+      <button id="notifyBtn" class="notify-btn">Enable Notifications</button>
+    </div>
+
+    <!-- Custom Time -->
+    <div class="custom-time">
+      <h2>Custom Time</h2>
+
+      <div class="inputs">
+        <input type="number" id="focusInput" placeholder="Focus (min)" />
+        <input type="number" id="breakInput" placeholder="Break (min)" />
+        <input type="number" id="longInput" placeholder="Long Break (min)" />
+      </div>
+
+      <button id="saveBtn">Save Settings</button>
+
+      <p class="hint">
+        Tip: Long break happens automatically after 4 focus sessions.
+      </p>
+    </div>
+
+    <p id="status" class="status"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
